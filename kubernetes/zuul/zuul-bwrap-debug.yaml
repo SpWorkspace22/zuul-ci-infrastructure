@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: zuul-bwrap-debug
+  namespace: zuul
+spec:
+  hostUsers: false
+  restartPolicy: Never
+  securityContext:
+    seccompProfile:
+      type: Unconfined
+  containers:
+    - name: zuul-bwrap-debug
+      image: quay.io/zuul-ci/zuul-executor@sha256:92cb81d6a076af56617c8024ac14fb4e2222bb835769b35019583679eddbcdd9
+      command: ["/bin/sh", "-c", "sleep 3600"]
+      securityContext:
+        procMount: Unmasked
