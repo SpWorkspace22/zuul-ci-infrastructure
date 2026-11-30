@@ -1,4 +1,3 @@
-secrets/
 # Local credentials
 secret.txt
 *.pem
