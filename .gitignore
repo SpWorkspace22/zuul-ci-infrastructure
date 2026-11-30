@@ -8,10 +8,6 @@ kubernetes/zuul/zuul-github-secrets.yaml
 zuul-executor-key
 zuul-executor-key.pub
 
-# Local diagnostic files
-forward.txt
-inspect.sh
-restore-kind-sysfs.sh
 
 # Kubernetes secrets and local-only manifests
 kubernetes/zuul/zuul-executor-ssh-secret.yaml
@@ -20,3 +16,26 @@ kubernetes/zuul/zuul-bwrap-debug.yaml
 # Backup manifests
 kubernetes/**/*.backup
 kubernetes/**/*.pre-logserver-cleanup
+
+# Independent Git repositories
+/sample-app/
+/zuul-config/
+/zuul-jobs/
+
+# Cloudflare runtime files
+cloudflared.log
+cloudflared.pid
+
+# Local backup manifests
+kubernetes/**/*.bak
+
+# Local KIND recovery workaround
+restore-kind-sysfs.sh
+
+# Independent Git repositories - do not include in parent repository
+/zuul-config/
+/zuul-jobs/
+/sample-app/
+/learning-lab/company-ci-jobs/
+/learning-lab/company-zuul-config/
+/learning-lab/payment-service/

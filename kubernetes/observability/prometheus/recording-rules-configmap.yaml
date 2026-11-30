@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-recording-rules
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: prometheus
+    app.kubernetes.io/part-of: observability
+data:
+  zuul-recording-rules.yml: |
+    groups:
+      - name: zuul-resource-recording-rules
+        interval: 30s
+        rules:
+          - record: zuul:pod_cpu_usage_cores:rate5m
+            expr: |
+              sum by (namespace, pod) (
+                rate(
+                  container_cpu_usage_seconds_total{
+                    namespace="zuul",
+                    container!=""
+                  }[5m]
+                )
+              )
+
+          - record: zuul:namespace_cpu_usage_cores:rate5m
+            expr: |
+              sum by (namespace) (
+                rate(
+                  container_cpu_usage_seconds_total{
+                    namespace="zuul",
+                    container!=""
+                  }[5m]
+                )
+              )
+
+      - name: prometheus-target-alerts
+        interval: 30s
+        rules:
+          - alert: PrometheusTargetDown
+            expr: up == 0
+            for: 2m
+            labels:
+              severity: critical
+            annotations:
+              summary: "Prometheus scrape target is down"
+              description: "Target {{ $labels.instance }} for job {{ $labels.job }} is unreachable."

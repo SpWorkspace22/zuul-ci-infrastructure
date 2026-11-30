@@ -19,7 +19,7 @@ data:
     password=%(ZUUL_KEYSTORE_PASSWORD)s
 
     [web]
-    root=http://localhost:9000/
+    root=https://citations-cat-progress-nova.trycloudflare.com
     listen_address=0.0.0.0
 
     [scheduler]
@@ -33,6 +33,7 @@ data:
     job_dir=/var/lib/zuul/builds
     merge_jobs=false
     trusted_rw_paths=/srv/static/logs
+    ansible_setup_timeout=180
 
     [connection github]
     driver=github
@@ -48,6 +49,20 @@ data:
     driver=kubernetes
 
   main.yaml: |
+    - tenant:
+        name: company-learning
+        source:
+          github:
+            config-projects:
+              - SpWorkspace22/company-zuul-config:
+                  load-branch: main
+            untrusted-projects:
+              - SpWorkspace22/company-ci-jobs:
+                  include:
+                    - job
+                    - nodeset
+              - SpWorkspace22/payment-service
+
     - tenant:
         name: spworkspace22
         source:

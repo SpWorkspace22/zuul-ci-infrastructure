@@ -1,0 +1,14 @@
+- tenant:
+    name: company-learning
+    source:
+      github:
+        config-projects:
+          - SpWorkspace22/company-zuul-config:
+              load-branch: main
+
+        untrusted-projects:
+          - SpWorkspace22/company-ci-jobs:
+              include:
+                - job
+
+          - SpWorkspace22/payment-service
