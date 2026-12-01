@@ -12,3 +12,7 @@ data:
     admin.enableServer=false
     autopurge.snapRetainCount=3
     autopurge.purgeInterval=1
+    metricsProvider.className=org.apache.zookeeper.metrics.prometheus.PrometheusMetricsProvider
+    metricsProvider.httpHost=0.0.0.0
+    metricsProvider.httpPort=7000
+    metricsProvider.exportJvmInfo=true

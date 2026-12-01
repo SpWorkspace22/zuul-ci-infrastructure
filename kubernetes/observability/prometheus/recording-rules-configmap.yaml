@@ -45,3 +45,30 @@ data:
             annotations:
               summary: "Prometheus scrape target is down"
               description: "Target {{ $labels.instance }} for job {{ $labels.job }} is unreachable."
+
+      - name: application-health-alerts
+        interval: 30s
+        rules:
+          - alert: LokiLogGeneratorDown
+            expr: |
+              (
+                kube_pod_status_ready{
+                  namespace="monitoring",
+                  pod=~"loki-log-generator.*",
+                  condition="true"
+                } == 0
+              )
+              or
+              absent(
+                kube_pod_status_ready{
+                  namespace="monitoring",
+                  pod=~"loki-log-generator.*",
+                  condition="true"
+                }
+              )
+            for: 1m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Loki log generator is not healthy"
+              description: "The synthetic log generator pod is not Ready or its readiness metric is missing."

@@ -46,3 +46,4 @@ data:
           insecure_skip_verify: true
         static_configs:
           - targets: ["172.19.0.2:10250"]
+
